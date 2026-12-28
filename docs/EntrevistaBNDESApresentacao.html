@@ -142,6 +142,19 @@ Marccello Ghellere (<a href="mailto:marccellogest@gmail.com" class="email">marcc
 </section>
 <section id="dados" class="slide level2">
 <h2>Dados</h2>
+<h3 id="bases">Bases</h3>
+<div class="box-orange">
+<p>Para a realização da análise exploratória, utilizamos as bases de dados, <code>contrato</code>, <code>fatura</code>, <code>fornecedores</code> e <code>bases_sql</code>.</p>
+<ul>
+<li><p><code>contrato</code>: Detém as informações do tipo de contrato (ex: Contrato Administrativo, Comodato), sua modalidade (ex: Dispensa de Licitação, Concurso, Inexigibilidade de Licitação), data de início e fim, valor e a moeda utilizada.</p></li>
+<li><p><code>fatura</code>: Disponibiliza a ordem de compra (ocs), valor, data de emissão da nota fiscal, data de vencimento e taxa de câmbio.</p></li>
+<li><p><code>fornecedor</code>: Contém ordem de compra (ocs), CNPJ, nome e sua função (Emissor de Fatura ou Fornecedor).</p></li>
+<li><p><code>bases_sql</code>: Detém informações sobre o faturamento como ordens de compra (ocs), valor faturado, id das faturas e a quantidade de linhas.</p></li>
+</ul>
+</div>
+</section>
+<section id="dados-1" class="slide level2">
+<h2>Dados</h2>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Modalidade, Ano e Situação</a></li><li><a href="#tabset-1-2">Tipo e Moeda</a></li></ul>
 <div class="tab-content">
@@ -539,6 +552,13 @@ Marccello Ghellere (<a href="mailto:marccellogest@gmail.com" class="email">marcc
 </tr>
 </tbody>
 </table>
+</section>
+<section id="teste-de-hipótese" class="slide level2">
+<h2>Teste de Hipótese</h2>
+<div class="box-verdemusgo">
+<p>Durante a análise realizada, tomei a liberdade de testar hipótese das médias dos faturamentos por cada ano. Para isso, também fora necessário ignorar os <code>agrupamentos por contratos</code>. A suposição de normalidade pode ser garantida pelo tamanho grande da amostra, mas sua homocedasticidade (igualdade de variâncias) foi violada. Para então realizar a comparação da média dos 3 grupos (<code>2024, 2025 e 2026</code>) utilizei o teste de <code>ANOVA de Welch</code>, com o teste de <code>Games-Howell</code> para verificar quais grupos diferiam entre si.</p>
+<p>Ambos os testes foram realizados utilizando 5% de significância, e foi descoberto diferença estatisticamente significativa entre <code>2024 x 2025</code> e <code>2025 x 2026</code>. Isso indica que 2025 apresentou um valor médio de faturas maior.</p>
+</div>
 
 
 </section>

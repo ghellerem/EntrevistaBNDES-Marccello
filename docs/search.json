@@ -4,6 +4,13 @@
     "href": "EntrevistaBNDESApresentacao.html#dados",
     "title": "Análise Explorativa e Indicadores",
     "section": "Dados",
+    "text": "Dados\nBases\n\nPara a realização da análise exploratória, utilizamos as bases de dados, contrato, fatura, fornecedores e bases_sql.\n\ncontrato: Detém as informações do tipo de contrato (ex: Contrato Administrativo, Comodato), sua modalidade (ex: Dispensa de Licitação, Concurso, Inexigibilidade de Licitação), data de início e fim, valor e a moeda utilizada.\nfatura: Disponibiliza a ordem de compra (ocs), valor, data de emissão da nota fiscal, data de vencimento e taxa de câmbio.\nfornecedor: Contém ordem de compra (ocs), CNPJ, nome e sua função (Emissor de Fatura ou Fornecedor).\nbases_sql: Detém informações sobre o faturamento como ordens de compra (ocs), valor faturado, id das faturas e a quantidade de linhas."
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#dados-1",
+    "href": "EntrevistaBNDESApresentacao.html#dados-1",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Dados",
     "text": "Dados\n\nModalidade, Ano e SituaçãoTipo e Moeda"
   },
   {
@@ -47,5 +54,12 @@
     "title": "Análise Explorativa e Indicadores",
     "section": "Indicadores e Correções",
     "text": "Indicadores e Correções\n\n\n\n\n\n\n\n\nIndicador\nLocalização do problema\nLeitura/Ideias de correção\n\n\n\n\nAtivos vencidos\nContratos Ativo com data_fim &lt; hoje\nEncerrar ou formalizar prolongamento do contrato\n\n\nA vencer (30 e 90 dias)\nContratos Ativo por faixa de dias restantes\nFila preventiva de renovação/licitação\n\n\nFaturado no mês (R$)\n(valor × taxa de câmbio) por mês de emissão\nComparar com o mesmo mês do ano anterior\n\n\nFaturado (%)(moeda orig.)\nFaturado / Contratado por contrato\nGastos acima do orçamento\n\n\nSem fatura &gt; 90 dias\nInício &gt; 90 dias sem nenhum lançamento\nConfirmar execução, suspensão ou pendência fiscal\n\n\nConcentração Top-10\nParticipação das 10 maiores empresas no valor\nMonitorar dependência e risco de continuidade\n\n\nFaturas fora da vigência\nEmissão &lt; data_inicio ou &gt; data_fim\nMedidor de qualidade e confiabilidade da base"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#teste-de-hipótese",
+    "href": "EntrevistaBNDESApresentacao.html#teste-de-hipótese",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Teste de Hipótese",
+    "text": "Teste de Hipótese\n\nDurante a análise realizada, tomei a liberdade de testar hipótese das médias dos faturamentos por cada ano. Para isso, também fora necessário ignorar os agrupamentos por contratos. A suposição de normalidade pode ser garantida pelo tamanho grande da amostra, mas sua homocedasticidade (igualdade de variâncias) foi violada. Para então realizar a comparação da média dos 3 grupos (2024, 2025 e 2026) utilizei o teste de ANOVA de Welch, com o teste de Games-Howell para verificar quais grupos diferiam entre si.\nAmbos os testes foram realizados utilizando 5% de significância, e foi descoberto diferença estatisticamente significativa entre 2024 x 2025 e 2025 x 2026. Isso indica que 2025 apresentou um valor médio de faturas maior."
   }
 ]
