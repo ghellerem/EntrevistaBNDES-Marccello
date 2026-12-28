@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#dados",
+    "href": "EntrevistaBNDESApresentacao.html#dados",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Dados",
+    "text": "Dados\n\nModalidade, Ano e SituaçãoTipo e Moeda"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#valores-contratados-e-concentração",
+    "href": "EntrevistaBNDESApresentacao.html#valores-contratados-e-concentração",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Valores Contratados e Concentração",
+    "text": "Valores Contratados e Concentração\n\nPor MoedaModalidades (BRL)Faixas de ValorTop 10 ContratosTop 10 Empresas"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#durações-e-checagens",
+    "href": "EntrevistaBNDESApresentacao.html#durações-e-checagens",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Durações e Checagens",
+    "text": "Durações e Checagens\n\nDuração × AnoChecagem dos Contratos"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#faturamento-e-execução-financeira",
+    "href": "EntrevistaBNDESApresentacao.html#faturamento-e-execução-financeira",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Faturamento e Execução Financeira",
+    "text": "Faturamento e Execução Financeira\n\nEvolução MensalFaturado(%) × ContratadoAcima de 100% e Ajustes\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nContrato\nFornecedor\nMoeda\nContratado\nFaturado\nFaturado(%)\n\n\n\n\n0290/2005\nS.W.I.F.T. SCRL\nUSD\n178,0 mil\n208,9 mil\n117,3%\n\n\n0226/2021\nCLARO NXT TELECOMUNICACOES S/A\nBRL\n53,7 mil\n735,7 mil\n1.369,9%"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#parceiros-emissores-e-granularidade",
+    "href": "EntrevistaBNDESApresentacao.html#parceiros-emissores-e-granularidade",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Parceiros, Emissores e Granularidade",
+    "text": "Parceiros, Emissores e Granularidade\n\nParticipantesRastreamento dos emissores\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEmissores no contrato\nLinhas\nValor\n% do Valor\n\n\n\n\nNenhum cadastrado\n5.087\nR$ 683,5 mi\n75,8%\n\n\nDois ou mais (ambíguo)\n1.824\nR$ 157,5 mi\n17,5%\n\n\nUm cadastrado (presumido)\n564\nR$ 61,0 mi\n6,8%"
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#qualidade-dos-dados-e-limitações",
+    "href": "EntrevistaBNDESApresentacao.html#qualidade-dos-dados-e-limitações",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Qualidade dos Dados e Limitações",
+    "text": "Qualidade dos Dados e Limitações\n\nDiagnóstico de QualidadeCríticas/Recomendações\n\n\n\n\n\n\n\n\n\n\n\n\n\nProblema\nQtd\nImpacto\n\n\n\n\nIDs de contrato repetidos\n2\n0001/2026 e 0103/2025: faturas sem vínculo seguro\n\n\nFaturas duplicadas (removidas)\n39\nLigadas aos 2 IDs repetidos; dupla contagem evitada\n\n\nParceiros duplicados (removidos)\n17\nEvitando redundância nas contagens\n\n\nFaturas emitidas após o término\n518\nPossível aditivo não refletido na base\n\n\nFaturas emitidas antes do início\n391\nIndício de data atualizada por aditivo\n\n\nCNPJ divergente do fornecedor\n2\nRevisar cadastro na origem\n\n\nAno no código ≠ ano de início\n34\nCódigo não serve como referência de data\n\n\nContratos com valor ≤ R$ 1\n4\nfaturado(%) indefinido ou distorcido\n\n\nContratos sem CNPJ\n57\nTodos estrangeiros (identificação por nome)\n\n\nParceiros sem CNPJ\n239\nIdentificação depende do nome cadastrado\n\n\nParceiros fora da base de contratos\n4.390\nEm geral anteriores a 2024; fora do escopo\n\n\n\n\n\n\n\n\n\nA base fatura por conta própria acaba por não trazer a moeda utilizada, sua obtenção foi por meio de um join com contrato.\nExiste a presença de CPF’s dentro do campo CNPJ, que pode ser uma exposição indevida.\nRevisar para o preenchimento adequado de CNPJ’s faltantes."
+  },
+  {
+    "objectID": "EntrevistaBNDESApresentacao.html#indicadores-e-correções",
+    "href": "EntrevistaBNDESApresentacao.html#indicadores-e-correções",
+    "title": "Análise Explorativa e Indicadores",
+    "section": "Indicadores e Correções",
+    "text": "Indicadores e Correções\n\n\n\n\n\n\n\n\nIndicador\nLocalização do problema\nLeitura/Ideias de correção\n\n\n\n\nAtivos vencidos\nContratos Ativo com data_fim &lt; hoje\nEncerrar ou formalizar prolongamento do contrato\n\n\nA vencer (30 e 90 dias)\nContratos Ativo por faixa de dias restantes\nFila preventiva de renovação/licitação\n\n\nFaturado no mês (R$)\n(valor × taxa de câmbio) por mês de emissão\nComparar com o mesmo mês do ano anterior\n\n\nFaturado (%)(moeda orig.)\nFaturado / Contratado por contrato\nGastos acima do orçamento\n\n\nSem fatura &gt; 90 dias\nInício &gt; 90 dias sem nenhum lançamento\nConfirmar execução, suspensão ou pendência fiscal\n\n\nConcentração Top-10\nParticipação das 10 maiores empresas no valor\nMonitorar dependência e risco de continuidade\n\n\nFaturas fora da vigência\nEmissão &lt; data_inicio ou &gt; data_fim\nTermômetro mensal de qualidade cadastral"
+  }
+]
